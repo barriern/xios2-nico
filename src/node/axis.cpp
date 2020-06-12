@@ -622,7 +622,7 @@ namespace xios {
         CServerDistributionDescription serverDescription(nGlobAxis, nbServer, distType);
       
         std::vector<int> serverZeroIndex;
-        serverZeroIndex = serverDescription.computeServerGlobalIndexInRange(std::make_pair<size_t,size_t>(indexBegin, indexEnd), 0);      
+        serverZeroIndex = serverDescription.computeServerGlobalIndexInRange(std::make_pair(indexBegin, indexEnd), 0);      
 
         std::list<int> serverZeroIndexLeader;
         std::list<int> serverZeroIndexNotLeader; 

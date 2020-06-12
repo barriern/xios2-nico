@@ -22,7 +22,7 @@
 
 namespace xios {
 
-  shared_ptr<CContextGroup> CContext::root;
+  boost::shared_ptr<CContextGroup> CContext::root;
 
    /// ////////////////////// Définitions ////////////////////// ///
 
@@ -65,7 +65,7 @@ namespace xios {
    */
    CContextGroup* CContext::getRoot(void)
    {
-      if (root.get()==NULL) root=shared_ptr<CContextGroup>(new CContextGroup(xml::CXMLNode::GetRootName()));
+      if (root.get()==NULL) root=boost::shared_ptr<CContextGroup>(new CContextGroup(xml::CXMLNode::GetRootName()));
       return root.get();
    }
 
@@ -475,7 +475,7 @@ namespace xios {
 
          //! Free internally allocated communicators
          for (std::list<MPI_Comm>::iterator it = comms.begin(); it != comms.end(); ++it)
-           /* MPI_Comm_free(&(*it)) */ ; // WARNING remove freeing communicator !! --> deadlock raised, to be checked
+           MPI_Comm_free(&(*it));
          comms.clear();
 
          info(20)<<"CContext: Context <"<<getId()<<"> is finalized."<<endl;
@@ -517,7 +517,7 @@ namespace xios {
 
          //! Free internally allocated communicators
          for (std::list<MPI_Comm>::iterator it = comms.begin(); it != comms.end(); ++it)
-           /* MPI_Comm_free(&(*it)) */;  // WARNING remove freeing communicator !! --> deadlock raised, to be checked
+           MPI_Comm_free(&(*it));
          comms.clear();
 
          info(20)<<"CContext: Context <"<<getId()<<"> is finalized."<<endl;
@@ -531,7 +531,7 @@ namespace xios {
    void CContext::freeComms(void)
    {
      for (std::list<MPI_Comm>::iterator it = comms.begin(); it != comms.end(); ++it)
-       /* MPI_Comm_free(&(*it)) */ ; // WARNING remove freeing communicator !! --> deadlock raised, to be checked
+       MPI_Comm_free(&(*it));
      comms.clear();
    }
 

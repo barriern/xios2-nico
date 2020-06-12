@@ -240,7 +240,7 @@ namespace xios {
          std::vector<CField*> fieldsWithReadAccess;
 
          // Context root
-         static shared_ptr<CContextGroup> root;
+         static boost::shared_ptr<CContextGroup> root;
 
          // Determine context on client or not
          bool hasClient;

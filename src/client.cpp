@@ -246,10 +246,9 @@ namespace xios
         }
       }
 
-
-      /* MPI_Comm_free(&interComm); */ // WARNING remove freeing communicator !! --> deadlock raised, to be checked
       for (std::list<MPI_Comm>::iterator it = contextInterComms.begin(); it != contextInterComms.end(); it++)
-        /* MPI_Comm_free(&(*it)) */ ; // WARNING remove freeing communicator !! --> deadlock raised, to be checked
+        MPI_Comm_free(&(*it));
+      MPI_Comm_free(&interComm);
       MPI_Comm_free(&intraComm);
 
       CTimer::get("XIOS init/finalize").suspend() ;
@@ -310,11 +309,10 @@ namespace xios
       else
         fileNameClient << fileName << "_" << std::setfill('0') << std::setw(numDigit) << getRank() << ext;
 
-
       fb->open(fileNameClient.str().c_str(), std::ios::out);
       if (!fb->is_open())
         ERROR("void CClient::openStream(const StdString& fileName, const StdString& ext, std::filebuf* fb)",
-              << std::endl << "Can not open <" << fileNameClient << "> file to write the client log(s).");
+              << std::endl << "Can not open <" << fileNameClient.str() << "> file to write the client log(s).");
     }
 
     /*!
