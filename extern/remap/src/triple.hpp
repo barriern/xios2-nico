@@ -38,6 +38,7 @@ public:
 		u += rhs.u;
 		v += rhs.v;
 		w += rhs.w;
+                return *this ;
 	}
 
 	double u, v, w;
