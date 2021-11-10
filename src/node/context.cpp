@@ -1318,8 +1318,7 @@ namespace xios {
    //! Server side: Receive a message of client annoucing the creation of header part of netcdf file
    void CContext::recvCreateFileHeader(CBufferIn& buffer)
    {
-      if (!hasClient && hasServer) 
-        createFileHeader();
+      createFileHeader();
    }
 
    //! Client side: Send a message to do some post processing on server
@@ -1864,12 +1863,10 @@ namespace xios {
    void CContext::createFileHeader(void)
    {
       vector<CFile*>::const_iterator it;
-
-      for (it=enabledFiles.begin(); it != enabledFiles.end(); it++)
-      // for (it=enabledWriteModeFiles.begin(); it != enabledWriteModeFiles.end(); it++)
-      {
-         (*it)->initWrite();
-      }
+      if (!hasClient && hasServer) 
+        for (it=enabledFiles.begin(); it != enabledFiles.end(); it++) (*it)->initWrite();
+      else if (hasClient && hasServer)
+        for (it=enabledReadModeFiles.begin(); it != enabledReadModeFiles.end(); it++)  (*it)->initWrite();
    }
 
    //! Get current context
