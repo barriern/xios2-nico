@@ -6,7 +6,7 @@
 %FCOMPILER      ifort 
 %LINKER         ifort -nofor-main
 
-%BASE_CFLAGS    -std=c++11 -diag-disable 1125 -diag-disable 279 
+%BASE_CFLAGS    -std=c++11 -diag-disable 1125 -diag-disable 279 -I/appli/gcc/4.9.2/gcc-4.9.2/include/
 ######%BASE_CFLAGS    -std=c++98 -diag-disable 1125 -diag-disable 279
 ######%BASE_CFLAGS    -std=c++11 -diag-disable 1125 -diag-disable 279
 %PROD_CFLAGS    -O3 -D BOOST_DISABLE_ASSERTS
