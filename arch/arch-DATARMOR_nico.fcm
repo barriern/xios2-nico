@@ -2,9 +2,9 @@
 ###################                Projet XIOS               ###################
 ################################################################################
 
-%CCOMPILER      icpc
-%FCOMPILER      ifort
-%LINKER         ifort
+%CCOMPILER      mpicc
+%FCOMPILER      mpifort
+%LINKER         mpifort
 
 %BASE_CFLAGS    -w -std=c++11 -D__XIOS_EXCEPTION
 %PROD_CFLAGS    -O3 -DBOOST_DISABLE_ASSERTS
